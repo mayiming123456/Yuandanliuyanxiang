@@ -22,10 +22,25 @@
   .wrap{max-width:720px;margin:0 auto}
 
   .mode-bar{display:flex;align-items:center;justify-content:center;gap:8px;
-    font-size:12px;color:#7a7a96;margin-bottom:18px}
+    font-size:12px;color:#7a7a96;margin-bottom:14px}
   .mode-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
   .mode-dot.cloud{background:#4ade80;box-shadow:0 0 8px rgba(74,222,128,.6)}
   .mode-dot.local{background:#fbbf24;box-shadow:0 0 8px rgba(251,191,36,.6)}
+
+  /* ===== 公告栏 ===== */
+  .notice-bar{margin-bottom:20px;background:linear-gradient(135deg,rgba(255,80,80,.12),rgba(192,38,211,.10));
+    border:1px solid rgba(255,120,100,.35);border-radius:16px;overflow:hidden}
+  .notice-head{display:flex;align-items:center;justify-content:space-between;
+    padding:14px 18px;cursor:pointer;gap:12px}
+  .notice-title{font-size:14px;font-weight:700;color:#ffd6b0;margin-bottom:4px}
+  .notice-sub{font-size:12px;color:#c9a8b8}
+  .notice-arrow{color:#b08090;font-size:14px;transition:transform .2s;flex-shrink:0}
+  .notice-bar.collapsed .notice-arrow{transform:rotate(-90deg)}
+  .notice-body{padding:0 18px 16px;border-top:1px solid rgba(255,120,100,.15)}
+  .notice-bar.collapsed .notice-body{display:none}
+  .notice-body ul{list-style:none;padding:12px 0 0;display:flex;flex-direction:column;gap:8px}
+  .notice-body li{font-size:12.5px;color:#c8b0b8;line-height:1.7;padding-left:16px;position:relative}
+  .notice-body li::before{content:'✦';position:absolute;left:0;color:#ff8a6a;font-size:10px;top:4px}
 
   .loading{display:flex;flex-direction:column;align-items:center;justify-content:center;
     min-height:50vh;color:#8a8aa0;font-size:14px;gap:18px}
@@ -37,7 +52,6 @@
     color:#ff9d9d;border-radius:14px;padding:14px 18px;font-size:13.5px;line-height:1.7;
     margin-bottom:20px}
   .cloud-warn{background:rgba(251,191,36,.1);border-color:rgba(251,191,36,.35);color:#fcd34d}
-  .cloud-warn a{color:#fde68a;font-weight:600}
 
   .form-error{display:none;background:rgba(255,80,80,.12);border:1px solid rgba(255,80,80,.35);
     color:#ff9d9d;border-radius:11px;padding:11px 14px;font-size:13.5px;line-height:1.6;margin-bottom:12px}
@@ -60,22 +74,58 @@
   .cd-unit{font-size:11px;color:#6f6f8a;letter-spacing:.1em}
   .cd-done{font-size:16px;color:#8bffb0;letter-spacing:.1em}
 
-  .tower-wrap{display:flex;justify-content:center;position:relative;margin:18px 0 8px;min-height:180px}
-  .tower{width:140px;position:relative;filter:drop-shadow(0 12px 24px rgba(124,92,255,.15))}
-  .roof{width:0;height:0;border-left:70px solid transparent;border-right:70px solid transparent;
-    border-bottom:38px solid #2a2a44;margin:0 auto;position:relative}
-  .roof::after{content:'';position:absolute;top:10px;left:-30px;width:60px;height:2px;background:rgba(124,92,255,.4)}
-  .tower-body{background:#14141f;border:1px solid rgba(255,255,255,.08);border-top:none;
-    padding:14px 12px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;border-radius:0 0 8px 8px}
-  .win{aspect-ratio:1;background:#0d0d16;border:1px solid rgba(255,255,255,.06);border-radius:3px;
-    transition:all .6s cubic-bezier(.2,.8,.3,1)}
-  .win.lit{background:linear-gradient(180deg,#ffd98a,#ff9e4a);border-color:rgba(255,200,100,.6);
-    box-shadow:0 0 12px rgba(255,180,80,.45)}
-  .tower-base{height:8px;background:#2a2a44;border-radius:0 0 4px 4px;margin:0 8px}
-  .tower-badge{position:absolute;right:calc(50% - 86px);top:40px;background:rgba(124,92,255,.2);
-    border:1px solid rgba(124,92,255,.45);color:#c9bcff;font-size:12px;padding:3px 9px;border-radius:999px}
+  /* ===== 元旦楼宇 ===== */
+  .tower-wrap{position:relative;display:flex;justify-content:center;align-items:flex-end;
+    min-height:320px;margin:18px 0 8px;padding-top:64px;padding-bottom:10px}
+  .flakes{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+  .flake{position:absolute;top:-12px;width:6px;height:6px;border-radius:50%;
+    background:radial-gradient(circle,#ffd166,#ff8a3d);box-shadow:0 0 7px rgba(255,200,100,.75);
+    opacity:0;animation:fall 8s linear infinite}
+  .flake:nth-child(3n){background:radial-gradient(circle,#ff6b81,#d63031);box-shadow:0 0 7px rgba(255,100,80,.75)}
+  .flake:nth-child(3n+1){background:radial-gradient(circle,#c8a2ff,#8b5cf6);box-shadow:0 0 7px rgba(180,140,255,.75)}
+  @keyframes fall{0%{transform:translateY(0) rotate(0);opacity:0}8%{opacity:.9}90%{opacity:.9}100%{transform:translateY(340px) rotate(360deg);opacity:0}}
+  .tower{position:relative;width:150px;filter:drop-shadow(0 14px 28px rgba(255,80,80,.22));z-index:2}
+  .tower-flag{position:absolute;top:-46px;left:50%;transform:translateX(-50%);
+    background:linear-gradient(135deg,#ff4757,#c026d3);color:#fff;font-size:11px;font-weight:700;
+    letter-spacing:.14em;padding:4px 12px;border-radius:5px 5px 0 0;white-space:nowrap;
+    box-shadow:0 4px 12px rgba(255,80,80,.45);animation:flagWave 2.5s ease-in-out infinite}
+  .tower-flag::before{content:'';position:absolute;left:50%;top:100%;width:2px;height:12px;
+    background:linear-gradient(180deg,#ffd166,rgba(255,200,100,.25));transform:translateX(-50%)}
+  @keyframes flagWave{0%,100%{transform:translateX(-50%) rotate(-2.5deg)}50%{transform:translateX(-50%) rotate(2.5deg)}}
+  .lanterns{position:absolute;top:-30px;left:50%;transform:translateX(-50%);display:flex;gap:16px;z-index:3}
+  .lantern{width:13px;height:17px;background:radial-gradient(circle at 50% 30%,#ffb347,#c026d3 80%);
+    border-radius:50%/62%;position:relative;box-shadow:0 0 14px rgba(255,100,80,.85),0 0 4px rgba(255,200,100,.9);
+    animation:lanternSwing 3.5s ease-in-out infinite;transform-origin:top center}
+  .lantern::before{content:'';position:absolute;top:-4px;left:50%;width:2px;height:5px;background:#ffd166;transform:translateX(-50%)}
+  .lantern::after{content:'';position:absolute;bottom:-6px;left:50%;width:2px;height:6px;
+    background:linear-gradient(180deg,#ffd166,transparent);transform:translateX(-50%)}
+  .lantern:nth-child(2){animation-delay:-1.2s}
+  .lantern:nth-child(3){animation-delay:-2.4s}
+  @keyframes lanternSwing{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+  .roof{width:0;height:0;border-left:75px solid transparent;border-right:75px solid transparent;
+    border-bottom:40px solid #7c1d1d;margin:0 auto;position:relative;filter:drop-shadow(0 -3px 6px rgba(255,100,80,.35))}
+  .roof::after{content:'';position:absolute;top:12px;left:-32px;width:64px;height:2px;
+    background:linear-gradient(90deg,transparent,rgba(255,200,100,.7),transparent);border-radius:2px}
+  .tower-body{background:linear-gradient(180deg,#260d10 0%,#1a0608 100%);
+    border:1px solid rgba(255,200,150,.12);border-top:none;padding:16px 14px;
+    display:grid;grid-template-columns:repeat(4,1fr);gap:9px;border-radius:0 0 10px 10px;
+    box-shadow:inset 0 0 40px rgba(255,100,80,.10)}
+  .win{aspect-ratio:1;background:#0a0205;border:1px solid rgba(255,200,150,.08);border-radius:4px;
+    transition:all .6s cubic-bezier(.2,.8,.3,1);position:relative;overflow:hidden}
+  .win.lit{background:linear-gradient(180deg,#ffe27a 0%,#ff8a3d 100%);border-color:rgba(255,220,130,.85);
+    box-shadow:0 0 14px rgba(255,180,80,.75),0 0 30px rgba(255,120,60,.35),inset 0 0 8px rgba(255,255,255,.4)}
+  .win.lit::after{content:'福';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    color:rgba(180,30,30,.78);font-size:11px;font-weight:700;text-shadow:0 1px 2px rgba(255,255,255,.4)}
+  .tower-base{height:11px;background:linear-gradient(90deg,#c026d3,#ff4757,#ffa502,#ff4757,#c026d3);
+    background-size:200% 100%;border-radius:0 0 6px 6px;margin:0 12px;
+    box-shadow:0 4px 14px rgba(255,80,80,.4);animation:baseGlow 3s linear infinite}
+  @keyframes baseGlow{0%{background-position:0% 0}100%{background-position:200% 0}}
+  .tower-badge{position:absolute;right:calc(50% - 108px);top:80px;
+    background:linear-gradient(135deg,rgba(255,80,80,.92),rgba(192,38,211,.92));
+    border:1px solid rgba(255,255,255,.25);color:#fff;font-size:12px;font-weight:700;
+    padding:4px 11px;border-radius:999px;box-shadow:0 4px 14px rgba(255,80,80,.45);z-index:4}
   @keyframes winPop{0%{transform:scale(.55);opacity:.3}100%{transform:scale(1);opacity:1}}
-  body.just-unlocked .win.lit{animation:winPop .5s both;animation-delay:calc(var(--i) * 0.055s)}
+  body.just-unlocked .win.lit{animation:winPop .5s both;animation-delay:calc(var(--i)*0.055s)}
 
   .panel{margin-top:20px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);
     border-radius:20px;padding:24px}
@@ -146,19 +196,21 @@
     text-decoration:none;border-bottom:1px dashed rgba(255,255,255,.2);padding-bottom:2px}
   .back-link:hover{color:#b3a3ff}
   .owner-tip{background:rgba(124,92,255,.12);border:1px solid rgba(124,92,255,.3);
-    border-radius:13px;padding:13px 16px;font-size:13px;color:#b3a3ff;margin-bottom:16px}
+    border-radius:13px;padding:13px 16px;font-size:13px;color:#b3a3ff;margin-bottom:16px;line-height:1.6}
   .owner-tip a{color:#d3c9ff;font-weight:600}
+  .owner-tip.warn{background:rgba(251,191,36,.12);border-color:rgba(251,191,36,.35);color:#fcd34d}
 
-  /* 图片预览层（微信里保存图片用） */
   .lightbox{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:200;
     display:flex;flex-direction:column;align-items:center;justify-content:center;
     padding:24px;gap:18px}
-  .lightbox img{max-width:100%;max-height:72vh;border-radius:10px;
-    box-shadow:0 12px 40px rgba(0,0,0,.6)}
+  .lightbox img{max-width:100%;max-height:68vh;border-radius:10px;box-shadow:0 12px 40px rgba(0,0,0,.6)}
   .lightbox .tip{color:#fff;font-size:14px;text-align:center;line-height:1.6}
-  .lightbox .close{color:#c0b4ff;font-size:14px;cursor:pointer;
-    padding:9px 22px;border:1px solid rgba(124,92,255,.5);border-radius:999px;
-    background:rgba(124,92,255,.15)}
+  .lightbox-nav{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+  .lb-btn{color:#c0b4ff;font-size:13px;cursor:pointer;padding:8px 16px;
+    border:1px solid rgba(124,92,255,.45);border-radius:999px;background:rgba(124,92,255,.12);transition:background .2s}
+  .lb-btn:hover{background:rgba(124,92,255,.24)}
+  .lb-btn.disabled{opacity:.35;cursor:not-allowed;pointer-events:none}
+  .lb-btn.close{color:#ff9d9d;border-color:rgba(255,80,80,.4);background:rgba(255,80,80,.12)}
 
   #toast{position:fixed;left:50%;bottom:40px;transform:translate(-50%,20px);
     background:rgba(32,32,48,.96);border:1px solid rgba(255,255,255,.15);color:#fff;
@@ -170,9 +222,14 @@
   @media (max-width:420px){
     .cd-item{min-width:56px}
     .panel{padding:20px 18px}
-    .tower{width:120px}
-    .roof{border-left-width:60px;border-right-width:60px}
-    .roof::after{left:-26px;width:52px}
+    .tower{width:128px}
+    .roof{border-left-width:64px;border-right-width:64px;border-bottom-width:34px}
+    .roof::after{left:-28px;width:56px}
+    .tower-body{gap:7px;padding:13px 11px}
+    .tower-badge{right:calc(50% - 92px);top:72px}
+    .win.lit::after{font-size:9px}
+    .tower-flag{font-size:10px;padding:3px 10px;top:-42px}
+    .lanterns{gap:13px;top:-27px}
   }
 </style>
 </head>
@@ -183,33 +240,25 @@
 (function () {
   'use strict';
 
-  /* =========================================================
-   *  配置区（已填入你的 Supabase 项目）
-   * ======================================================= */
+  /* ================= 配置 ================= */
   const CONFIG = {
     SUPABASE_URL: 'https://tanyagwbzoedowmnlokg.supabase.co',
     SUPABASE_ANON_KEY: 'sb_publishable_vtskGT10wcidE9c1TAfL6g_kp1Z53kl'
   };
   const USE_CLOUD = !!(CONFIG.SUPABASE_URL && CONFIG.SUPABASE_ANON_KEY);
 
-  /* ================= 常量 ================= */
   const UNLOCK_AT = new Date('2027-01-01T00:00:00+08:00').getTime();
   const MAX_PER_BUILDING = 3;
   const TOWER_CAP = 20;
   const XOR_KEY = 'tc2027';
-
   const IS_WECHAT = /micromessenger/i.test(navigator.userAgent);
+  const NOTICE_KEY = 'tc_notice_collapsed';
 
-  /* ================= 存储检测 ================= */
+  /* ================= 存储 ================= */
   const STORAGE_OK = (function () {
-    try {
-      const k = '__tc_test__';
-      localStorage.setItem(k, '1');
-      localStorage.removeItem(k);
-      return true;
-    } catch (e) { return false; }
+    try { const k = '__tc_test__'; localStorage.setItem(k, '1'); localStorage.removeItem(k); return true; }
+    catch (e) { return false; }
   })();
-
   function safeGet(key, fallback) {
     if (!STORAGE_OK) return fallback;
     try { const v = localStorage.getItem(key); return v === null ? fallback : v; }
@@ -228,14 +277,12 @@
     try { return safeSet(key, JSON.stringify(value)); } catch (e) { return false; }
   }
 
-  /* ================= 混淆层 ================= */
+  /* ================= 混淆 ================= */
   function obfuscate(str) {
     try {
       const bytes = new TextEncoder().encode(String(str));
       let bin = '';
-      for (let i = 0; i < bytes.length; i++) {
-        bin += String.fromCharCode(bytes[i] ^ XOR_KEY.charCodeAt(i % XOR_KEY.length));
-      }
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i] ^ XOR_KEY.charCodeAt(i % XOR_KEY.length));
       return btoa(bin);
     } catch (e) { return ''; }
   }
@@ -244,9 +291,7 @@
       if (!b64) return '';
       const bin = atob(b64);
       const bytes = new Uint8Array(bin.length);
-      for (let i = 0; i < bin.length; i++) {
-        bytes[i] = bin.charCodeAt(i) ^ XOR_KEY.charCodeAt(i % XOR_KEY.length);
-      }
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i) ^ XOR_KEY.charCodeAt(i % XOR_KEY.length);
       return new TextDecoder().decode(bytes);
     } catch (e) { return ''; }
   }
@@ -333,6 +378,18 @@
 
   function getShareUrl(id) { return location.href.split('#')[0] + '#/b/' + id; }
 
+  function downloadDataUrl(dataUrl, filename) {
+    try {
+      const a = document.createElement('a');
+      a.download = filename;
+      a.href = dataUrl;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => document.body.removeChild(a), 100);
+      return true;
+    } catch (e) { return false; }
+  }
+
   /* ================= 访客身份 ================= */
   const VISITOR_KEY = 'tc_visitor_id';
   function getVisitorId() {
@@ -345,7 +402,7 @@
     return b.messages.filter(m => m.visitorId === visitorId).length;
   }
 
-  /* ================= 我的楼 ID 列表 ================= */
+  /* ================= 我的楼 ================= */
   const MY_KEY = 'tc_my_buildings_v1';
   function getMyBuildingIds() {
     const list = safeGetJSON(MY_KEY, []);
@@ -356,9 +413,7 @@
     if (!list.includes(id)) { list.push(id); safeSetJSON(MY_KEY, list); }
   }
 
-  /* =========================================================
-   *  本地适配器
-   * ======================================================= */
+  /* ================= 本地适配器 ================= */
   const DB_KEY = 'tc_buildings_v1';
   function dbLoad() {
     const d = safeGetJSON(DB_KEY, { buildings: {} });
@@ -416,11 +471,7 @@
     }
   };
 
-  /* =========================================================
-   *  Supabase 云端适配器
-   *  ✅ 兼容 sb_publishable_ 新格式 Key：只发 apikey 头
-   *  ✅ 兼容旧版 eyJ JWT Key：apikey + Authorization 都发
-   * ======================================================= */
+  /* ================= 云端适配器 ================= */
   const CloudAdapter = {
     async _fetch(path, options = {}) {
       const base = CONFIG.SUPABASE_URL.replace(/\/+$/, '');
@@ -434,10 +485,7 @@
         'Content-Type': 'application/json',
         ...(options.headers || {})
       };
-      // 只有旧版 JWT 格式才加 Authorization；sb_publishable_ 新格式加了会被判 Invalid JWT
-      if (isLegacyJWT) {
-        headers['Authorization'] = 'Bearer ' + key;
-      }
+      if (isLegacyJWT) headers['Authorization'] = 'Bearer ' + key;
 
       let res;
       try {
@@ -510,13 +558,9 @@
         method: 'POST',
         headers: { 'Prefer': 'return=minimal' },
         body: JSON.stringify({
-          id,
-          building_id: bid,
-          author_name: authorName,
-          content: obfuscate(plainContent),
-          stats: st,
-          visitor_id: visitorId,
-          hidden: false
+          id, building_id: bid, author_name: authorName,
+          content: obfuscate(plainContent), stats: st,
+          visitor_id: visitorId, hidden: false
         })
       });
       return { id, authorName, visitorId, hidden: false, createdAt: Date.now() };
@@ -538,12 +582,8 @@
       const ids = getMyBuildingIds();
       const out = [];
       for (const id of ids) {
-        try {
-          const b = await this.getBuilding(id);
-          if (b) out.push(b);
-        } catch (e) {
-          console.warn('加载楼失败：', id, e);
-        }
+        try { const b = await this.getBuilding(id); if (b) out.push(b); }
+        catch (e) { console.warn('加载楼失败：', id, e); }
       }
       return out;
     }
@@ -577,7 +617,7 @@
     }
   }
 
-  /* ================= 图片预览层 ================= */
+  /* ================= 图片预览 ================= */
   function showImageLightbox(dataUrl) {
     const existing = document.getElementById('imgLightbox');
     if (existing) existing.remove();
@@ -587,15 +627,43 @@
     box.innerHTML = `
       <img src="${dataUrl}" alt="时光胶囊留言">
       <div class="tip">长按图片保存到相册</div>
-      <div class="close" id="lightboxClose">关闭</div>
-    `;
+      <div class="lightbox-nav"><span class="lb-btn close" id="lightboxClose">关闭</span></div>`;
     document.body.appendChild(box);
     const close = document.getElementById('lightboxClose');
     if (close) close.addEventListener('click', () => box.remove());
     box.addEventListener('click', e => { if (e.target === box) box.remove(); });
   }
 
-  /* ================= 导出图片 ================= */
+  function showImageLightboxMulti(dataUrls) {
+    const existing = document.getElementById('imgLightbox');
+    if (existing) existing.remove();
+    const box = document.createElement('div');
+    box.id = 'imgLightbox';
+    box.className = 'lightbox';
+    let idx = 0;
+
+    const renderBox = () => {
+      box.innerHTML = `
+        <img src="${dataUrls[idx]}" alt="时光胶囊留言">
+        <div class="tip">第 ${idx + 1}/${dataUrls.length} 张 · 长按图片保存到相册</div>
+        <div class="lightbox-nav">
+          <span class="lb-btn${idx > 0 ? '' : ' disabled'}" id="lbPrev">‹ 上一张</span>
+          <span class="lb-btn close" id="lightboxClose">关闭</span>
+          <span class="lb-btn${idx < dataUrls.length - 1 ? '' : ' disabled'}" id="lbNext">下一张 ›</span>
+        </div>`;
+      const close = document.getElementById('lightboxClose');
+      if (close) close.addEventListener('click', () => box.remove());
+      const prev = document.getElementById('lbPrev');
+      if (prev && idx > 0) prev.addEventListener('click', () => { idx--; renderBox(); });
+      const next = document.getElementById('lbNext');
+      if (next && idx < dataUrls.length - 1) next.addEventListener('click', () => { idx++; renderBox(); });
+    };
+    renderBox();
+    document.body.appendChild(box);
+    box.addEventListener('click', e => { if (e.target === box) box.remove(); });
+  }
+
+  /* ================= 导出单条 ================= */
   function exportMessageImage(m, buildingTitle) {
     try {
       const st = getStats(m);
@@ -631,18 +699,147 @@
 
       const dataUrl = canvas.toDataURL('image/png');
 
-      if (IS_WECHAT) {
-        showImageLightbox(dataUrl);
-        return;
-      }
+      if (IS_WECHAT) { showImageLightbox(dataUrl); return; }
 
-      const a = document.createElement('a');
-      a.download = `时光胶囊_${String(m.authorName || '匿名')}_${Date.now()}.png`;
-      a.href = dataUrl;
-      document.body.appendChild(a);
-      a.click();
-      setTimeout(() => document.body.removeChild(a), 100);
+      downloadDataUrl(dataUrl, `时光胶囊_${String(m.authorName || '匿名')}_${Date.now()}.png`);
       toast('图片已保存 ✓');
+    } catch (err) {
+      console.error(err);
+      toast('导出失败：' + (err && err.message ? err.message : '未知错误'));
+    }
+  }
+
+  /* ================= 导出全部（自动分页） ================= */
+  function exportAllMessagesImage(b) {
+    try {
+      if (!isUnlocked()) { toast('解锁后才能导出全部内容'); return; }
+      const msgs = (b.messages || []).filter(m => !m.hidden);
+      if (!msgs.length) { toast('还没有留言'); return; }
+
+      const W = 640;
+      const PAD = 48;
+      const LINE_H = 28;
+      const MAX_LINES_PER_MSG = 40;
+      // iOS Safari canvas 面积上限 16,777,216，1280 * (H*2) <= 限制 → H <= 6553
+      // 取 5500 留余量，超过就分页
+      const SAFE_H = 5500;
+
+      const measure = document.createElement('canvas');
+      const mctx = measure.getContext('2d');
+      mctx.font = '17px "PingFang SC", sans-serif';
+
+      const items = msgs.map(m => {
+        const plain = getPlainContent(m);
+        const st = getStats(m);
+        const lines = wrapText(mctx, plain, W - PAD * 2);
+        const maxLines = Math.min(lines.length, MAX_LINES_PER_MSG);
+        const truncated = lines.length > MAX_LINES_PER_MSG;
+        const h = 54 + 30 + maxLines * LINE_H + (truncated ? LINE_H : 0) + 26;
+        return { m, st, lines, maxLines, truncated, h };
+      });
+
+      const FIRST_HEADER = 130;
+      const NEXT_HEADER = 90;
+      const TAIL_H = 60;
+
+      const pages = [];
+      let cur = { items: [], h: FIRST_HEADER, first: true };
+      for (const it of items) {
+        if (cur.items.length > 0 && cur.h + it.h + TAIL_H > SAFE_H) {
+          pages.push(cur);
+          cur = { items: [], h: NEXT_HEADER, first: false };
+        }
+        cur.items.push(it);
+        cur.h += it.h;
+      }
+      if (cur.items.length) pages.push(cur);
+
+      const dataUrls = pages.map((page, idx) => {
+        const totalH = page.h + TAIL_H;
+        const canvas = document.createElement('canvas');
+        canvas.width = W * 2;
+        canvas.height = totalH * 2;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) throw new Error('浏览器不支持画布');
+        ctx.scale(2, 2);
+
+        const g = ctx.createLinearGradient(0, 0, W, totalH);
+        g.addColorStop(0, '#0b0b14');
+        g.addColorStop(1, '#151527');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, W, totalH);
+
+        let y;
+        if (idx === 0) {
+          ctx.fillStyle = '#8a8aa0'; ctx.font = '13px "PingFang SC", sans-serif';
+          ctx.fillText(`《${String(b.title || '').slice(0, 22)}》· 2027 时光胶囊`, PAD, 56);
+          ctx.fillStyle = '#e8e8f2'; ctx.font = 'bold 24px "PingFang SC", sans-serif';
+          ctx.fillText(`所有留言（${msgs.length} 条）`, PAD, 96);
+          y = FIRST_HEADER;
+        } else {
+          ctx.fillStyle = '#8a8aa0'; ctx.font = '13px "PingFang SC", sans-serif';
+          ctx.fillText(`《${String(b.title || '').slice(0, 22)}》· 接上页`, PAD, 50);
+          y = NEXT_HEADER;
+        }
+
+        for (const it of page.items) {
+          ctx.fillStyle = '#e8e8f2'; ctx.font = 'bold 16px "PingFang SC", sans-serif';
+          ctx.fillText(String(it.m.authorName || '匿名').slice(0, 18), PAD, y);
+
+          ctx.fillStyle = '#6f6f8a'; ctx.font = '12px "PingFang SC", sans-serif';
+          const t = fmtTime(it.m.createdAt);
+          const tw = ctx.measureText(t).width;
+          ctx.fillText(t, W - PAD - tw, y);
+          y += 24;
+
+          ctx.fillStyle = '#b3a3ff'; ctx.font = '12px "PingFang SC", sans-serif';
+          ctx.fillText(`${it.st.words} 字 · ${it.st.punct} 个标点`, PAD, y);
+          y += 30;
+
+          ctx.fillStyle = '#dcdce8'; ctx.font = '17px "PingFang SC", sans-serif';
+          for (let i = 0; i < it.maxLines; i++) {
+            ctx.fillText(it.lines[i], PAD, y);
+            y += LINE_H;
+          }
+          if (it.truncated) {
+            ctx.fillStyle = '#8a8aa0'; ctx.font = '14px "PingFang SC", sans-serif';
+            ctx.fillText('……（内容过长，已截断）', PAD, y);
+            y += LINE_H;
+          }
+
+          y += 10;
+          ctx.strokeStyle = 'rgba(255,255,255,.08)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(PAD, y);
+          ctx.lineTo(W - PAD, y);
+          ctx.stroke();
+          y += 16;
+        }
+
+        ctx.fillStyle = '#4a4a66'; ctx.font = '12px "PingFang SC", sans-serif';
+        ctx.fillText(`2027.01.01 00:00 · 封印解除 · 第 ${idx + 1}/${pages.length} 页`, PAD, totalH - 36);
+
+        return canvas.toDataURL('image/png');
+      });
+
+      if (dataUrls.length === 1) {
+        if (IS_WECHAT) showImageLightbox(dataUrls[0]);
+        else {
+          downloadDataUrl(dataUrls[0], `时光胶囊_${String(b.title || '楼').slice(0, 12)}_全部_${Date.now()}.png`);
+          toast('已保存全部留言 ✓');
+        }
+      } else {
+        if (IS_WECHAT) {
+          showImageLightboxMulti(dataUrls);
+          toast(`共 ${dataUrls.length} 张图，可左右切换保存`);
+        } else {
+          dataUrls.forEach((url, i) => {
+            setTimeout(() => downloadDataUrl(url, `时光胶囊_${String(b.title || '楼').slice(0, 12)}_全部_${i + 1}_${Date.now()}.png`), i * 300);
+          });
+          toast(`已保存 ${dataUrls.length} 张图片 ✓`);
+        }
+      }
     } catch (err) {
       console.error(err);
       toast('导出失败：' + (err && err.message ? err.message : '未知错误'));
@@ -656,12 +853,31 @@
     const count = mode === 'all' ? msgs.length : visible.length;
     const lit = Math.min(count, TOWER_CAP);
     const extra = count > TOWER_CAP ? count - TOWER_CAP : 0;
+
     let wins = '';
-    for (let i = 0; i < TOWER_CAP; i++) {
-      wins += `<div class="win${i < lit ? ' lit' : ''}" style="--i:${i}"></div>`;
+    for (let i = 0; i < TOWER_CAP; i++) wins += `<div class="win${i < lit ? ' lit' : ''}" style="--i:${i}"></div>`;
+
+    let flakes = '';
+    for (let i = 0; i < 14; i++) {
+      const left = (Math.random() * 100).toFixed(1);
+      const delay = (Math.random() * 6).toFixed(1);
+      const duration = (6 + Math.random() * 4).toFixed(1);
+      flakes += `<span class="flake" style="left:${left}%;animation-delay:${delay}s;animation-duration:${duration}s"></span>`;
     }
+
     return `<div class="tower-wrap">
-      <div class="tower"><div class="roof"></div><div class="tower-body">${wins}</div><div class="tower-base"></div></div>
+      <div class="flakes">${flakes}</div>
+      <div class="tower">
+        <div class="tower-flag">2027</div>
+        <div class="lanterns">
+          <span class="lantern"></span>
+          <span class="lantern"></span>
+          <span class="lantern"></span>
+        </div>
+        <div class="roof"></div>
+        <div class="tower-body">${wins}</div>
+        <div class="tower-base"></div>
+      </div>
       ${extra ? `<div class="tower-badge">+${extra}</div>` : ''}
     </div>`;
   }
@@ -697,6 +913,43 @@
     </div>`;
   }
 
+  function noticeBar() {
+    const collapsed = safeGet(NOTICE_KEY, '0') === '1';
+    return `<div class="notice-bar${collapsed ? ' collapsed' : ''}" id="noticeBar">
+      <div class="notice-head" id="noticeHead">
+        <div>
+          <div class="notice-title">马总研发的元旦留言楼 V0.8</div>
+          <div class="notice-sub">感谢支持，麻烦推给更多的朋友</div>
+        </div>
+        <span class="notice-arrow">▾</span>
+      </div>
+      <div class="notice-body">
+        <ul>
+          <li>创建专属楼，生成分享链接转发给朋友</li>
+          <li>朋友通过链接留言，每人每楼最多 3 条</li>
+          <li>2027-01-01 00:00 前，楼主只能看到字数 / 标点统计，看不到正文</li>
+          <li>倒计时自动解锁，解锁后全部留言可见</li>
+          <li>楼主可隐藏 / 取消隐藏单条留言（访客不可见）</li>
+          <li>解锁后单条留言可存成图片</li>
+          <li>解锁后可把所有留言导出为长图（自动分页）</li>
+          <li>楼宇窗户随留言数点亮（2027 元旦主题）</li>
+          <li>云端模式数据跨设备同步；本地模式仅当前浏览器可见</li>
+          <li>⚠️ 管理面板链接请勿外传，访客链接才是给朋友的</li>
+        </ul>
+      </div>
+    </div>`;
+  }
+
+  function bindNotice() {
+    const head = document.getElementById('noticeHead');
+    const bar = document.getElementById('noticeBar');
+    if (!head || !bar) return;
+    head.addEventListener('click', () => {
+      const collapsed = bar.classList.toggle('collapsed');
+      safeSet(NOTICE_KEY, collapsed ? '1' : '0');
+    });
+  }
+
   /* ================= 首页 ================= */
   function homeView(myBuildings) {
     const unlocked = isUnlocked();
@@ -716,6 +969,7 @@
 
     return `
     ${modeBar()}
+    ${noticeBar()}
     ${(!USE_CLOUD && !STORAGE_OK) ? `<div class="storage-warn">⚠️ 你的浏览器当前无法保存数据（可能开启了无痕模式或禁用了本地存储），创建和留言都无法持久保存。请关闭无痕模式或更换浏览器后重试。</div>` : ''}
     <header class="hero">
       <div class="badge">2027 · 时光胶囊</div>
@@ -746,7 +1000,6 @@
 
   function bindHome() {
     const btn = document.getElementById('createBtn');
-
     if (btn) {
       btn.addEventListener('click', async () => {
         const errEl = document.getElementById('createError');
@@ -783,7 +1036,6 @@
         }
       });
     }
-
     document.querySelectorAll('[data-go]').forEach(el => {
       el.addEventListener('click', () => { location.hash = el.dataset.go; });
     });
@@ -830,6 +1082,7 @@
 
     return `
     ${modeBar()}
+    ${noticeBar()}
     ${(!USE_CLOUD && !STORAGE_OK) ? `<div class="storage-warn">⚠️ 你的浏览器当前无法保存数据，留言无法持久保存。请关闭无痕模式或更换浏览器。</div>` : ''}
     <header class="hero" style="padding-bottom:8px">
       <div class="badge">${esc(b.ownerName)} 的时光胶囊</div>
@@ -907,6 +1160,7 @@
     const unlocked = isUnlocked();
     const shareUrl = getShareUrl(b.id);
     const msgs = Array.isArray(b.messages) ? b.messages : [];
+    const isMyBuilding = getMyBuildingIds().includes(b.id);
     let totalWords = 0, totalPunct = 0;
     msgs.forEach(m => {
       const st = getStats(m);
@@ -918,12 +1172,14 @@
 
     return `
     ${modeBar()}
+    ${noticeBar()}
     <header class="hero" style="padding-bottom:8px">
       <div class="badge">楼主视角</div>
       <h1 style="font-size:clamp(22px,5.6vw,32px)">${esc(b.title)}</h1>
       <p class="sub" style="font-size:13px">by ${esc(b.ownerName)}</p>
       ${towerHTML(b, 'all')}
     </header>
+    ${!isMyBuilding ? `<div class="owner-tip warn">⚠️ 这栋楼不是在当前设备创建的。如果你不是楼主，请不要操作。管理面板链接请勿外传。</div>` : ''}
     <section class="panel">
       <h2>把这个链接发给朋友</h2>
       <p class="hint">只有拿到这个链接的人，才能进来给你留言。</p>
@@ -946,6 +1202,7 @@
     </section>
     <section class="panel">
       <h2>朋友的留言</h2>
+      ${unlocked ? `<button class="btn primary" id="exportAllBtn" style="margin-bottom:16px">全部存成一张图片</button>` : ''}
       ${unlocked ? '' : '<p class="hint">你现在只能看到「写了多少字、多少个标点」，内容要等到 2027 年 1 月 1 日 00:00 才能打开。被隐藏的留言对访客不可见。</p>'}
       ${rows}
     </section>
@@ -981,6 +1238,10 @@
         if (m) exportMessageImage(m, b.title);
       });
     });
+    const exportAllBtn = document.getElementById('exportAllBtn');
+    if (exportAllBtn) {
+      exportAllBtn.addEventListener('click', () => exportAllMessagesImage(b));
+    }
   }
 
   function notFoundView() {
@@ -1000,8 +1261,10 @@
     </section>`;
   }
 
-  /* ================= 路由 ================= */
+  /* ================= 路由（含并发保护） ================= */
+  let renderSeq = 0;
   async function render() {
+    const seq = ++renderSeq;
     const app = document.getElementById('app');
     if (!app) return;
     app.innerHTML = '<div class="loading"><div class="spinner"></div><p>加载中…</p></div>';
@@ -1010,6 +1273,7 @@
       const seg = (location.hash.slice(1) || '/').split('/').filter(Boolean);
       if (seg[0] === 'b' && seg[1]) {
         const b = await Store.getBuilding(seg[1]);
+        if (seq !== renderSeq) return;
         if (!b) { app.innerHTML = notFoundView(); return; }
         if (seg[2] === 'admin') {
           app.innerHTML = adminView(b);
@@ -1020,11 +1284,14 @@
         }
       } else {
         const my = await Store.getMyBuildings();
+        if (seq !== renderSeq) return;
         app.innerHTML = homeView(my);
         bindHome();
       }
+      bindNotice();
       updateTimers();
     } catch (err) {
+      if (seq !== renderSeq) return;
       console.error(err);
       app.innerHTML = errorView(err);
     }
@@ -1036,9 +1303,7 @@
   });
 
   window.addEventListener('storage', e => {
-    if (e.key === DB_KEY || e.key === MY_KEY) {
-      render();
-    }
+    if (e.key === DB_KEY || e.key === MY_KEY) render();
   });
 
   document.addEventListener('visibilitychange', () => {
